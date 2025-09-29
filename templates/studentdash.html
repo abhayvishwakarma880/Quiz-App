@@ -1,0 +1,36 @@
+{% extends "basedash.html" %} {% block body %}
+
+<h2>Total Students</h2>
+
+<table class="table table-hover">
+  <thead>
+    <tr>
+      <th scope="col">Sr. No.</th>
+      <th scope="col">Name</th>
+      <th scope="col">Roll Number</th>
+      <th scope="col">Email</th>
+      <th scope="col">Mobile</th>
+      <th scope="col">Branch</th>
+      <th scope="col">Action</th>
+  </thead>
+  <tbody>
+    {% for x in data %}
+    <tr>
+      <th scope="row">{{ forloop.counter }}</th>
+      <td>{{ x.name }}</td>
+      <td>{{ x.roll }}</td>
+      <td>{{ x.email }}</td>
+      <td>{{ x.mobile }}</td>
+      <td>{{ x.branch }}</td>
+      <th>
+        <a href="../deleteS/{{x.id}}" class="btn btn-sm btn-danger">Delete </a>
+        <a href="../editS/{{x.id}}" class="btn btn-sm btn-success"> Edit</a>
+        <a href="../resultdash/{{x.id}}" class="btn btn-sm btn-info"> Show</a>
+      </th>
+    </tr>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock body %}

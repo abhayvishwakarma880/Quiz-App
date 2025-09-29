@@ -1,0 +1,54 @@
+{% extends "basedash.html" %}
+{% block body %}
+
+{% for a in data %}
+<!-- <div class="card shadow-sm mx-auto mt-5" style="max-width: 400px; width: auto;">
+  <div class="card-header bg-primary text-white text-center">
+    <h5 class="mb-0">{{ a.name }}</h5>
+  </div> -->
+  <!-- <div class="card-body p-3"> -->
+
+    <table class="table table-bordered mb-0" style="width: 100%;">
+      <tbody>
+        <tr>
+          <th>Student Name</th>
+          <td style="color: red;font-family: tahoma; font-weight: bolder;">{{ a.name }}</td>
+        </tr>
+        <tr>
+          <th>Roll Number</th>
+          <td>{{ a.roll }}</td>
+        </tr>
+        <tr>
+          <th>Email</th>
+          <td>{{ a.email }}</td>
+        </tr>
+        <tr>
+          <th>Branch</th>
+          <td>{{ a.branch }}</td>
+        </tr>
+        <tr>
+          <th>Question Id</th>
+          <td>{{ a.question_id }}</td>
+        </tr>
+        <tr>
+          <th>Obtained Marks</th>
+          <td style="font-weight: bolder;">{{ a.obtained_marks }}</td>
+        </tr>
+        <tr>
+          <th>Total Questions</th>
+          <td>{{ a.total_questions }}</td>
+        </tr>
+        <tr>
+          <th>Not Attempted</th>
+          <td>{{ a.not_attempted }}</td>
+        </tr>
+        <tr>
+      </tbody>
+    </table>
+    <a href="../studentdash" class="btn btn-success mt-4">Back</a>
+
+  <!-- </div> -->
+<!-- </div> -->
+{% endfor %}
+
+{% endblock body %}

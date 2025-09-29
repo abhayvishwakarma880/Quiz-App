@@ -1,0 +1,91 @@
+{% extends "basedash.html" %} {% block body %}
+
+<h2 class="mb-4 text-center">Student Registration</h2>
+{% for x in data %}
+<form method="post" action="../updateS/">
+  {% csrf_token %}
+  <input type="text" name="id" hidden value="{{ x.id }}">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label for="id_name" class="form-label">Name</label>
+      <input
+        name="name"
+        type="text"
+        class="form-control"
+        placeholder="Full name"
+        required
+        maxlength="100"
+        value="{{ x.name }}"
+      />
+    </div>
+
+    <div class="col-md-6">
+      <label for="id_roll" class="form-label">Roll No</label>
+      <input
+        name="roll_no"
+        type="text"
+        class="form-control"
+        placeholder="Roll number"
+        required
+        maxlength="30"
+        value="{{ x.roll }}"
+      />
+    </div>
+
+    <div class="col-md-6">
+      <label for="id_email" class="form-label">Email</label>
+      <input
+        name="email"
+        type="email"
+        class="form-control"
+        placeholder="example@email.com"
+        required
+        value="{{ x.email }}"
+      />
+    </div>
+
+    <div class="col-md-6">
+      <label for="id_mobile" class="form-label">Mobile</label>
+      <input
+        name="mobile"
+        type="number"
+        class="form-control"
+        placeholder="10 digit mobile"
+        pattern="[0-9]{10}"
+        required
+        value="{{ x.mobile }}"
+      />
+    </div>
+
+    <div class="col-md-6">
+      <label for="id_branch" class="form-label">Branch</label>
+      <select name="branch"  class="form-select" required>
+        <option value="" disabled selected>-- Select branch --</option>
+        <option value="cse">CSE</option>
+        <option value="it">IT</option>
+        <option value="ece">ECE</option>
+        <option value="me">Mechanical</option>
+        <option value="ce">Civil</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+
+    <div class="col-md-6">
+      <label for="id_question" class="form-label" >Question ID</label>
+      <input
+        name="question_id"
+        type="number"
+        class="form-control"
+        placeholder="e.g. 12"
+        min="1"
+        required
+        value="{{ x.question_id }}"
+      />
+    </div>
+  </div>
+
+  <div class="mt-4 text-center">
+    <button type="submit" class="btn btn-primary px-4">Update</button>
+  </div>
+</form>
+{% endfor %} {% endblock body %}

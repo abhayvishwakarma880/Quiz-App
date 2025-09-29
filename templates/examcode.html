@@ -1,0 +1,33 @@
+{% extends "basedash.html" %} {% block body %}
+
+<h2>Total Students</h2>
+
+<form action="../setcode/" method="POST">
+  {% csrf_token %}
+  <input type="text" name="code" placeholder="Enter Exam code"><br>
+  <button class="btn btn-success btn-sm mt-3">Set Code</button>
+  </form>
+
+  <table class="table table-hover mt-4" style="width: auto;">
+  <thead>
+    <tr>
+      <th scope="col">Sr. No.</th>
+      <th scope="col">Exam Code</th>
+      <th scope="col">Action</th>
+  </thead>
+  <tbody>
+    {% for x in data %}
+    <tr>
+      <th scope="row">{{ forloop.counter }}</th>
+      <td>{{ x.code }}</td>
+      <th>
+        <a href="../deleteExam/{{x.id}}" class="btn btn-sm btn-danger">Delete</a>
+      </th>
+    </tr>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+
+{% endblock body %}

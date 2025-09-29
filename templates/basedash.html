@@ -1,0 +1,210 @@
+<!-- templates/quiz/admin_dashboard.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      background: #f6f8fb;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: #2b6cb0;
+      color: #fff;
+      flex-shrink: 0;
+      min-height: 100vh;
+    }
+    .sidebar .nav-link {
+      color: #fff;
+      padding: 12px 20px;
+    }
+    .sidebar .nav-link:hover {
+      background-color: #1a4a8d;
+      color: #fff;
+    }
+    .sidebar .nav-link.active {
+      background-color: #1a73e8;
+      font-weight: bold;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      font-size: 28px;
+      cursor: pointer;
+      color: #2b6cb0;
+    }
+
+    /* Main content */
+    .main-content {
+      flex-grow: 1;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    /* Table responsive */
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    /* Flex container for sidebar + content */
+    .dashboard-container {
+      display: flex;
+      flex: 1;
+      min-height: 100vh;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        display: none;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Navbar / Hamburger -->
+  <nav class="navbar navbar-light bg-light d-md-none">
+    <div class="container-fluid">
+      <span class="hamburger" data-bs-toggle="offcanvas" data-bs-target="#offcanvasSidebar">&#9776;</span>
+      <span class="navbar-brand ms-2">Admin Panel</span>
+    </div>
+  </nav>
+
+  <div class="dashboard-container">
+
+    <!-- Desktop Sidebar -->
+    <nav class="sidebar d-none d-md-flex flex-column p-3">
+      <h4 class="text-center mb-4">Admin Panel</h4>
+      <ul class="nav nav-pills flex-column">
+        <li class="nav-item">
+          <a href="../studentdash" class="nav-link active">Student</a>
+        </li>
+        <li class="nav-item">
+            <a href="../examcode" class="nav-link">Set exam code</a>
+          </li>
+        <li class="nav-item">
+          <a href="../question_set" class="nav-link">Add Question</a>
+        </li>
+        <li class="nav-item">
+          <a href="../question_show" class="nav-link">Show Question</a>
+        </li>
+        <li class="nav-item">
+          <a href="../logoutt" class="nav-link">Logout</a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Offcanvas Sidebar for Mobile -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasSidebar">
+      <div class="offcanvas-header" style="background:#2b6cb0; color:#fff;">
+        <h5 class="offcanvas-title">Admin Panel</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+      </div>
+      <div class="offcanvas-body p-0">
+        <ul class="nav nav-pills flex-column">
+          <li class="nav-item">
+            <a href="../studentdash" class="nav-link active">Student</a>
+          </li>
+          <li class="nav-item">
+            <a href="../examcode" class="nav-link">Set exam code</a>
+          </li>
+          <li class="nav-item">
+            <a href="../question_set" class="nav-link">Add Question</a>
+             <!-- onclick="setActive(event)" -->
+          </li>
+          <li class="nav-item">
+            <a href="../question_show" class="nav-link">Show Question</a>
+             <!-- onclick="setActive(event)" -->
+          </li>
+          <li class="nav-item">
+            <a href="../logoutt" class="nav-link">Logout</a>
+             <!-- onclick="setActive(event)" -->
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="main-content flex-grow-1">
+      
+      <!-- Student Table -->
+      <!-- <div id="student">
+        <h3>Students List</h3>
+        <div class="table-responsive mt-3">
+          <table class="table table-bordered table-striped">
+            <thead class="table-primary">
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Mobile</th>
+                <th>Roll No</th>
+                <th>Branch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Abhay Vishwakarma</td>
+                <td>abhay@example.com</td>
+                <td>9876543210</td>
+                <td>CS101</td>
+                <td>CSE</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div> -->
+
+      {% block body %} 
+      
+      {% endblock body %}
+
+      
+
+      
+      <!-- Question Set Form -->
+       
+     
+      
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Sidebar active link
+    function setActive(event) {
+      event.preventDefault();
+      document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+      event.target.classList.add('active');
+
+      // Show corresponding section
+      // document.querySelectorAll('.main-content > div').forEach(div => div.style.display = 'none');
+      // let target = event.target.getAttribute('href');
+      // document.querySelector(target).style.display = 'block';
+
+      // Close offcanvas on mobile
+      let offcanvas = bootstrap.Offcanvas.getInstance(document.getElementById('offcanvasSidebar'));
+      if(offcanvas) offcanvas.hide();
+    }
+
+    // Initial state
+    document.querySelectorAll('.main-content > div').forEach(div => div.style.display = 'none');
+    document.querySelector('#student').style.display = 'block';
+  </script>
+</body>
+</html>
