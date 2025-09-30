@@ -4,7 +4,6 @@ from django.db import models
 class Student(models.Model):
   id = models.AutoField(primary_key=True)
   name = models.CharField(max_length=20)
-  roll = models.IntegerField(max_length=20)
   email = models.EmailField(max_length=40)
   mobile = models.IntegerField(max_length=13)
   branch = models.CharField(max_length=20)

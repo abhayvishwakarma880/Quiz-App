@@ -11,7 +11,6 @@ def index(abhay):
 def studentcode(abhay):
   if abhay.method == 'POST':
     name = abhay.POST.get('name')
-    roll_no = abhay.POST.get('roll_no')
     email = abhay.POST.get('email')
     mobile = abhay.POST.get('mobile')
     branch = abhay.POST.get('branch')
@@ -20,7 +19,7 @@ def studentcode(abhay):
     if not latest_examcode:
       return HttpResponse("<script>alert('No Exam Code Found');window.location.href='../'</script>")
     if question_id == latest_examcode.code:
-      student = Student.objects.create(name=name, roll=roll_no, email=email, mobile=mobile, branch=branch, question_id=question_id)
+      student = Student.objects.create(name=name, email=email, mobile=mobile, branch=branch, question_id=question_id)
       abhay.session["student_id"] = student.id
       abhay.session["student_name"] = student.name
       # abhay.session['name']=name
@@ -254,7 +253,7 @@ def result(abhay):
         'obtained_marks': student.obtained_marks,
         'results': results
     }
-    return render(abhay, 'result.html', context)
+    return render(abhay, 'results.html', context)
 
 def resultdash(abhay,id):
   data = Student.objects.filter(id=id)
